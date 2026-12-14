@@ -1,2 +1,12 @@
 # PrepBuilder
-PrepBuilder is a Django web application that serves two purposes: 1) it helps build and manage chess repertoire; 2) it allows me to learn and master Django;
+
+PrepBuilder is a Django web application that serves two purposes:
+
+1) it helps build and manage chess repertoire;
+2) it allows me to learn and master Django;
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
