@@ -1,5 +1,4 @@
-from django.http import Http404
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import ChessLine, ChessLineForm, CollectionForm
 
@@ -35,10 +34,11 @@ def construct_new(request):
     )
 
 def construct(request, line_id):
-    try:
-        line = ChessLine.objects.get(pk=line_id)
-    except ChessLine.DoesNotExist:
-        raise Http404("Requested line doesn't exist")
+    line = get_object_or_404(ChessLine, pk=line_id)
+
+    if request.method == "POST" and request.POST.get("_action", "") == "DELETE":
+        line.delete()
+        return redirect("chess:index")
 
     return render(
         request=request,

@@ -9,6 +9,6 @@
     {% endfor %}
     </ul>
   {% else %}
-    <p>There are no lines here yet.<br/><a href="{% url 'construct_new' %}">New line</a></p>
+    <p>There are no lines here yet.<br/><a href="{% url 'chess:construct_new' %}">New line</a></p>
   {% endif %}
 {% endblock %}

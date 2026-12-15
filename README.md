@@ -20,3 +20,7 @@ python manage.py migrate
 cd ./src
 python manage.py runserver
 ```
+
+## TODO
+
+- consider using the [Django REST framework](https://www.django-rest-framework.org/)
