@@ -1,0 +1,11 @@
+{% extends "chess/base.html" %}
+
+{% block body %}
+  {% if line %}
+    <h2>{{ line.title }}</h2>
+    <h3>PGN</h3>
+    <p>{{ line.pgn }}</p>
+  {% else %}
+    <p>Let's create a new line!</p>
+  {% endif %}
+{% endblock %}

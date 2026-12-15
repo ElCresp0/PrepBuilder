@@ -9,4 +9,14 @@ PrepBuilder is a Django web application that serves two purposes:
 
 ```bash
 pip install -r requirements.txt
+
+cd ./src
+python manage.py migrate
+```
+
+## Run
+
+```bash
+cd ./src
+python manage.py runserver
 ```
