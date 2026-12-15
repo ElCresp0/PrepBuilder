@@ -6,6 +6,6 @@ from . import views
 app_name = "chess"
 urlpatterns = [
     path("", views.index, name="index"),
-    path("construct", views.construct_new, name="construct_new"),
-    path("construct/<int:line_id>", views.construct, name="construct"),
+    path("new_line", views.new_line, name="new_line"),
+    path("lines/<int:line_id>", views.lines, name="lines"),
 ]

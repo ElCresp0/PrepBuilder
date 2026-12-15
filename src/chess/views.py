@@ -10,18 +10,18 @@ def index(request):
         context={"lines": ChessLine.objects.all()}
     )
 
-def construct_new(request):
+def new_line(request):
     if request.method ==  "POST":
         if request.POST.get("pgn", ""):
             form = ChessLineForm(request.POST)
             if form.is_valid():
                 line = form.save()
-                return redirect("chess:construct", line.id)
+                return redirect("chess:lines", line.id)
         else:
             form = CollectionForm(request.POST)
             if form.is_valid():
                 form.save()
-                return redirect("chess:construct_new")
+                return redirect("chess:new_line")
 
     else:
         chess_line_form = ChessLineForm()
@@ -29,11 +29,11 @@ def construct_new(request):
 
     return render(
         request=request,
-        template_name="chess/construct.html",
+        template_name="chess/lines.html",
         context={"chess_line_form": chess_line_form, "collection_form": collection_form}
     )
 
-def construct(request, line_id):
+def lines(request, line_id):
     line = get_object_or_404(ChessLine, pk=line_id)
 
     if request.method == "POST" and request.POST.get("_action", "") == "DELETE":
@@ -42,6 +42,6 @@ def construct(request, line_id):
 
     return render(
         request=request,
-        template_name="chess/construct.html",
+        template_name="chess/lines.html",
         context={"line": line}
     )
