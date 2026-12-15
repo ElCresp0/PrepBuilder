@@ -1,3 +1,4 @@
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import ChessLine, ChessLineForm, CollectionForm
@@ -36,12 +37,17 @@ def new_line(request):
 def lines(request, line_id):
     line = get_object_or_404(ChessLine, pk=line_id)
 
-    if request.method == "POST" and request.POST.get("_action", "") == "DELETE":
-        line.delete()
-        return redirect("chess:index")
-
     return render(
         request=request,
         template_name="chess/lines.html",
         context={"line": line}
     )
+
+def delete_line(request, line_id):
+    line = get_object_or_404(ChessLine, pk=line_id)
+
+    if request.method == "POST":
+        line.delete()
+        return redirect("chess:index")
+
+    raise Http404("delete_line called with wrong request method")

@@ -5,9 +5,8 @@
     <h2>{{ line.title }}</h2>
     <h3>PGN</h3>
     <p>{{ line.pgn }}</p>
-    <form method="post">
+    <form action="{% url 'chess:delete_line' line.id %}" method="post">
       {% csrf_token %}
-      <input type="hidden" name="_action" value="DELETE">
       <input type="submit" value="Delete">
     </form>
   {% elif chess_line_form and collection_form %}
