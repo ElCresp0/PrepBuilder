@@ -5,7 +5,18 @@
     <h2>{{ line.title }}</h2>
     <h3>PGN</h3>
     <p>{{ line.pgn }}</p>
-  {% else %}
-    <p>Let's create a new line!</p>
+  {% elif chess_line_form and collection_form %}
+    <h3>Create a collection</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ collection_form }}
+      <input type="submit" value="Submit">
+    </form>
+    <h3>Create a line</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ chess_line_form }}
+      <input type="submit" value="Submit">
+    </form>
   {% endif %}
 {% endblock %}

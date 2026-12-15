@@ -5,6 +5,10 @@
     <title>PrepBuilder</title>
   </head>
   <body>
+    <header>
+      <a href="{% url 'chess:index' %}">Home</a>
+      <a href="{% url 'chess:construct_new' %}">New line</a>
+    </header>
     {% block body %}{% endblock %}
   </body>
 </html>
